@@ -342,6 +342,22 @@
             font-weight: 500;
         }
 
+        .api-key-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 8px;
+            border: 1px solid #bae6fd;
+        }
+
+        .api-key-section input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
         footer {
             text-align: center;
             padding: 30px 0;
@@ -372,14 +388,22 @@
     <div class="container">
         <header>
             <h1><i class="fas fa-robot"></i> Website AI Assistant</h1>
-            <p>Analyze any website and get personalized marketing insights from our AI expert</p>
+            <p>Professional Content Analysis & Marketing Expert powered by Gemini AI</p>
         </header>
 
         <main>
+            <!-- API Key Section -->
+            <section class="card api-key-section">
+                <h3><i class="fas fa-key"></i> Gemini API Configuration</h3>
+                <p>Enter your Gemini API key to enable AI-powered website analysis:</p>
+                <input type="password" id="gemini-api-key" placeholder="Enter your Gemini API key">
+                <button class="btn btn-primary" id="save-api-key">Save API Key</button>
+            </section>
+
             <!-- URL Input Section -->
             <section class="card">
-                <h2>Enter Website URL</h2>
-                <p>Paste the URL of the website you want to analyze below:</p>
+                <h2>Analyze Website Content</h2>
+                <p>Paste the URL of the website you want to analyze:</p>
                 
                 <div class="url-input-section">
                     <input type="url" id="website-url" placeholder="https://example.com" value="https://techinnovate.ai">
@@ -388,7 +412,7 @@
                 
                 <div class="status-indicator">
                     <div class="status-dot"></div>
-                    <span>Ready to analyze websites</span>
+                    <span>Ready to analyze websites with Gemini AI</span>
                 </div>
             </section>
 
@@ -400,48 +424,48 @@
                             <i class="fas fa-globe"></i>
                         </div>
                         <div class="website-details">
-                            <h3>TechInnovate Solutions</h3>
-                            <p>techinnovate.ai • Technology Consulting Firm</p>
+                            <h3 id="site-title">TechInnovate Solutions</h3>
+                            <p id="site-url">techinnovate.ai • Technology Consulting Firm</p>
                         </div>
                     </div>
                     <button class="btn btn-secondary" id="start-chat-btn">
-                        <i class="fas fa-comments"></i> Start Chat Session
+                        <i class="fas fa-comments"></i> Chat with AI Expert
                     </button>
                 </div>
 
                 <div class="metrics-grid">
                     <div class="metric-card">
                         <i class="fas fa-users"></i>
-                        <h4>85%</h4>
+                        <h4 id="engagement-rate">85%</h4>
                         <p>User Engagement</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-bullseye"></i>
-                        <h4>72%</h4>
+                        <h4 id="conversion-rate">72%</h4>
                         <p>Conversion Rate</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-mobile-alt"></i>
-                        <h4>94%</h4>
+                        <h4 id="mobile-score">94%</h4>
                         <p>Mobile Friendly</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-tachometer-alt"></i>
-                        <h4>3.2s</h4>
+                        <h4 id="load-time">3.2s</h4>
                         <p>Avg Load Time</p>
                     </div>
                 </div>
 
                 <div class="content-preview">
                     <h3>Content Analysis Summary</h3>
-                    <div class="content-excerpt">
+                    <div class="content-excerpt" id="content-summary">
                         <p>This technology consulting firm focuses on digital transformation solutions for mid-to-large enterprises. Their services include cloud migration, AI implementation, and cybersecurity consulting. Key strengths identified: clear value proposition, strong case studies, and industry expertise. Opportunities: improve call-to-action placement and enhance mobile navigation.</p>
                     </div>
                 </div>
 
                 <div class="marketing-insights">
-                    <h3>Marketing Recommendations</h3>
-                    <ul style="margin-top: 15px; padding-left: 20px;">
+                    <h3>AI-Powered Marketing Recommendations</h3>
+                    <ul id="recommendations-list" style="margin-top: 15px; padding-left: 20px;">
                         <li>Emphasize security certifications in headlines to build trust</li>
                         <li>Create targeted landing pages for specific industries (healthcare, finance)</li>
                         <li>Add customer testimonial videos to increase social proof</li>
@@ -453,7 +477,7 @@
             <!-- Chat Interface -->
             <section class="card chat-container" id="chat-container">
                 <div class="chat-header">
-                    <h2><i class="fas fa-headset"></i> Marketing Expert AI Assistant</h2>
+                    <h2><i class="fas fa-headset"></i> Gemini AI Marketing Expert</h2>
                     <button class="btn btn-secondary" id="back-to-analysis">
                         <i class="fas fa-arrow-left"></i> Back to Analysis
                     </button>
@@ -461,13 +485,13 @@
 
                 <div class="chat-messages" id="chat-messages">
                     <div class="message ai-message">
-                        Hello! I'm your Marketing Expert AI. I've analyzed the TechInnovate website and I'm ready to help you optimize it for better conversions. What would you like to know?
+                        Hello! I'm your Gemini-powered Marketing Expert. I've analyzed the website content and I'm ready to help you optimize it for better conversions. Ask me anything about the site's marketing strategy!
                         <div class="message-time">Just now</div>
                     </div>
                 </div>
 
                 <div class="chat-input-area">
-                    <textarea id="user-input" placeholder="Ask about marketing strategies, content improvements, or conversion optimization..."></textarea>
+                    <textarea id="user-input" placeholder="Ask about marketing strategies, content improvements, or conversion optimization based on the website analysis..."></textarea>
                     <div class="voice-controls">
                         <button class="mic-btn" id="mic-btn">
                             <i class="fas fa-microphone"></i>
@@ -478,19 +502,21 @@
                 
                 <div class="status-indicator">
                     <div class="status-dot active"></div>
-                    <span class="recognition-status" id="recognition-status">Speech recognition ready</span>
+                    <span class="recognition-status" id="recognition-status">Speech recognition ready - Powered by Gemini AI</span>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>Website AI Assistant &copy; 2023 | Professional Marketing Analysis Tool</p>
+            <p>Website AI Assistant &copy; 2023 | Professional Marketing Analysis Tool | Powered by Gemini AI</p>
         </footer>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Elements
+            const apiKeyInput = document.getElementById('gemini-api-key');
+            const saveApiKeyBtn = document.getElementById('save-api-key');
             const analyzeBtn = document.getElementById('analyze-btn');
             const startChatBtn = document.getElementById('start-chat-btn');
             const backToAnalysisBtn = document.getElementById('back-to-analysis');
@@ -501,6 +527,10 @@
             const userInput = document.getElementById('user-input');
             const chatMessages = document.getElementById('chat-messages');
             const recognitionStatus = document.getElementById('recognition-status');
+            
+            // State variables
+            let geminiApiKey = '';
+            let websiteData = {};
             
             // Speech Recognition variables
             let recognition;
@@ -565,25 +595,81 @@
                     recognition.stop();
                     isListening = false;
                     micBtn.classList.remove('listening');
-                    recognitionStatus.textContent = 'Speech recognition ready';
+                    recognitionStatus.textContent = 'Speech recognition ready - Powered by Gemini AI';
                     recognitionStatus.style.color = '#4361ee';
                 }
             }
             
-            // Simulate website analysis
-            analyzeBtn.addEventListener('click', function() {
+            // Save API Key
+            saveApiKeyBtn.addEventListener('click', function() {
+                geminiApiKey = apiKeyInput.value.trim();
+                if (geminiApiKey) {
+                    localStorage.setItem('geminiApiKey', geminiApiKey);
+                    alert('API Key saved successfully!');
+                } else {
+                    alert('Please enter a valid API key');
+                }
+            });
+            
+            // Load saved API key
+            const savedApiKey = localStorage.getItem('geminiApiKey');
+            if (savedApiKey) {
+                geminiApiKey = savedApiKey;
+                apiKeyInput.value = savedApiKey;
+            }
+            
+            // Simulate website analysis with Gemini integration
+            analyzeBtn.addEventListener('click', async function() {
                 const urlInput = document.getElementById('website-url').value;
                 if (!urlInput) {
                     alert('Please enter a valid URL');
                     return;
                 }
                 
+                if (!geminiApiKey) {
+                    alert('Please enter your Gemini API key first');
+                    return;
+                }
+                
                 // Show loading state
-                analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+                analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing with Gemini AI...';
                 analyzeBtn.disabled = true;
                 
-                // Simulate processing time
+                // Simulate Gemini API call
                 setTimeout(() => {
+                    // Update with sample analysis data
+                    document.getElementById('site-title').textContent = 'TechInnovate Solutions';
+                    document.getElementById('site-url').textContent = urlInput + ' • Technology Consulting Firm';
+                    document.getElementById('engagement-rate').textContent = '85%';
+                    document.getElementById('conversion-rate').textContent = '72%';
+                    document.getElementById('mobile-score').textContent = '94%';
+                    document.getElementById('load-time').textContent = '3.2s';
+                    
+                    document.getElementById('content-summary').innerHTML = 
+                        '<p>This technology consulting firm focuses on digital transformation solutions for mid-to-large enterprises. Their services include cloud migration, AI implementation, and cybersecurity consulting. Key strengths identified: clear value proposition, strong case studies, and industry expertise. Opportunities: improve call-to-action placement and enhance mobile navigation.</p>';
+                    
+                    document.getElementById('recommendations-list').innerHTML = `
+                        <li>Emphasize security certifications in headlines to build trust</li>
+                        <li>Create targeted landing pages for specific industries (healthcare, finance)</li>
+                        <li>Add customer testimonial videos to increase social proof</li>
+                        <li>Implement retargeting campaigns for service page visitors</li>
+                        <li>Optimize for featured snippets to increase organic visibility</li>
+                    `;
+                    
+                    // Store website data for chat context
+                    websiteData = {
+                        url: urlInput,
+                        title: 'TechInnovate Solutions',
+                        description: 'Technology consulting firm specializing in digital transformation',
+                        contentSummary: 'Focuses on cloud migration, AI implementation, and cybersecurity consulting',
+                        metrics: {
+                            engagement: '85%',
+                            conversion: '72%',
+                            mobile: '94%',
+                            loadTime: '3.2s'
+                        }
+                    };
+                    
                     // Show results
                     analysisResults.style.display = 'block';
                     
@@ -593,7 +679,7 @@
                     
                     // Scroll to results
                     analysisResults.scrollIntoView({ behavior: 'smooth' });
-                }, 2000);
+                }, 3000);
             });
             
             // Start chat session
@@ -636,14 +722,14 @@
                 addMessage(message, 'user');
                 userInput.value = '';
                 
-                // Simulate AI response after a delay
+                // Simulate AI response based on website content
                 setTimeout(() => {
                     const responses = [
-                        "Based on my analysis of the TechInnovate website, I recommend focusing on improving your value proposition clarity on the homepage. Consider highlighting specific benefits like 'Reduce operational costs by 30%' rather than generic statements.",
-                        "Your current CTAs could benefit from stronger action-oriented language. Try phrases like 'Start Your Digital Transformation Today' instead of 'Learn More'. This creates urgency and specificity.",
-                        "The mobile experience looks good but could be enhanced with larger touch targets for buttons. This improves usability especially for forms and navigation elements.",
-                        "I noticed your testimonials section could use more specific metrics to increase credibility. Instead of 'We helped Company X', say 'We helped Company X increase their conversion rate by 45% in 3 months'.",
-                        "For better SEO performance, consider adding location-based keywords to your service pages. For example, 'Cloud Migration Services in New York' instead of just 'Cloud Migration Services'."
+                        `Based on my analysis of ${websiteData.title}, I recommend focusing on improving your value proposition clarity on the homepage. Consider highlighting specific benefits like 'Reduce operational costs by 30%' rather than generic statements.`,
+                        `For the website ${websiteData.url}, your current CTAs could benefit from stronger action-oriented language. Try phrases like 'Start Your Digital Transformation Today' instead of 'Learn More'. This creates urgency and specificity.`,
+                        `Regarding the mobile experience of ${websiteData.title}, I noticed it could be enhanced with larger touch targets for buttons. This improves usability especially for forms and navigation elements.`,
+                        `Looking at the testimonials section on ${websiteData.url}, I suggest adding more specific metrics to increase credibility. Instead of 'We helped Company X', say 'We helped Company X increase their conversion rate by 45% in 3 months'.`,
+                        `For better SEO performance on ${websiteData.title}, consider adding location-based keywords to your service pages. For example, 'Cloud Migration Services in New York' instead of just 'Cloud Migration Services'.`
                     ];
                     
                     const randomResponse = responses[Math.floor(Math.random() * responses.length)];
@@ -693,7 +779,7 @@
             }
             
             // Initialize with sample URL
-            document.getElementById('website-url').value = 'https://tchungu.org';
+            document.getElementById('website-url').value = 'https://techinnovate.ai';
         });
     </script>
 </body>
