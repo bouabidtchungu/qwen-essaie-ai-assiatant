@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website AI Assistant | Content Analysis & Marketing Expert</title>
+    <title>Advanced Website AI Assistant | Deep Content Analysis</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -14,19 +14,20 @@
         }
 
         :root {
-            --primary: #4361ee;
-            --secondary: #3f37c9;
-            --accent: #4cc9f0;
-            --success: #4ade80;
-            --warning: #facc15;
-            --danger: #f43f5e;
-            --dark: #1e293b;
+            --primary: #2563eb;
+            --secondary: #1d4ed8;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
             --light: #f8fafc;
-            --gray: #94a3b8;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
         }
 
         body {
-            background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
             color: var(--dark);
             min-height: 100vh;
             padding: 20px;
@@ -47,6 +48,10 @@
             font-size: 2.5rem;
             margin-bottom: 10px;
             color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
         }
 
         header p {
@@ -58,23 +63,45 @@
 
         .card {
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             padding: 25px;
             margin-bottom: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .api-key-section {
+            background: linear-gradient(120deg, #dbeafe, #bfdbfe);
+            border: 1px solid #93c5fd;
+        }
+
+        .api-key-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+        }
+
+        .api-key-section input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border: 1px solid #93c5fd;
+            border-radius: 8px;
+            font-size: 1rem;
         }
 
         .url-input-section {
             display: flex;
             gap: 15px;
-            margin-bottom: 20px;
+            margin: 20px 0;
         }
 
         .url-input-section input {
             flex: 1;
             padding: 15px 20px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
             font-size: 1rem;
             transition: all 0.3s ease;
         }
@@ -82,17 +109,20 @@
         .url-input-section input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
         }
 
         .btn {
             padding: 15px 25px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-primary {
@@ -103,12 +133,13 @@
         .btn-primary:hover {
             background: var(--secondary);
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
         }
 
         .btn-secondary {
             background: var(--light);
             color: var(--dark);
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--light-gray);
         }
 
         .btn-secondary:hover {
@@ -123,82 +154,179 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
         }
 
         .website-info {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
         }
 
         .website-icon {
-            width: 50px;
-            height: 50px;
-            background: var(--accent);
-            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
         }
 
         .website-details h3 {
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             margin-bottom: 5px;
+            color: var(--dark);
         }
 
         .website-details p {
             color: var(--gray);
+            font-size: 1rem;
         }
 
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
-            margin: 25px 0;
+            margin: 30px 0;
         }
 
         .metric-card {
             background: #f8fafc;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 20px;
             text-align: center;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
         .metric-card i {
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--primary);
             margin-bottom: 15px;
         }
 
         .metric-card h4 {
-            font-size: 1.8rem;
+            font-size: 2rem;
             margin-bottom: 5px;
+            color: var(--dark);
         }
 
         .metric-card p {
             color: var(--gray);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .content-preview {
-            margin: 25px 0;
+            margin: 30px 0;
         }
 
         .content-preview h3 {
-            margin-bottom: 15px;
-            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .content-excerpt {
             background: #f8fafc;
             border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .product-analysis {
+            margin: 30px 0;
+        }
+
+        .product-analysis h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
             padding: 20px;
-            border-radius: 0 8px 8px 0;
-            line-height: 1.6;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .product-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-card ul {
+            padding-left: 20px;
+        }
+
+        .product-card li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .marketing-insights {
+            margin: 30px 0;
+        }
+
+        .marketing-insights h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .insights-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .insight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .insight-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .chat-container {
@@ -209,30 +337,41 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .chat-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .chat-messages {
-            height: 400px;
+            height: 450px;
             overflow-y: auto;
             padding: 20px;
             background: #f8fafc;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 20px;
             display: flex;
             flex-direction: column;
             gap: 15px;
+            border: 1px solid var(--light-gray);
         }
 
         .message {
-            max-width: 80%;
-            padding: 15px;
-            border-radius: 12px;
+            max-width: 85%;
+            padding: 18px;
+            border-radius: 16px;
             position: relative;
+            line-height: 1.6;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
         .user-message {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             align-self: flex-end;
             border-bottom-right-radius: 0;
@@ -240,28 +379,28 @@
 
         .ai-message {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--light-gray);
             align-self: flex-start;
             border-bottom-left-radius: 0;
         }
 
         .message-time {
-            font-size: 0.7rem;
-            opacity: 0.7;
-            margin-top: 5px;
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 8px;
             text-align: right;
         }
 
         .chat-input-area {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         .chat-input-area textarea {
             flex: 1;
             padding: 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
             resize: none;
             height: 60px;
             font-size: 1rem;
@@ -270,6 +409,7 @@
         .chat-input-area textarea:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
         }
 
         .voice-controls {
@@ -297,44 +437,55 @@
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
         .send-btn {
             background: var(--accent);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             padding: 0 25px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .send-btn:hover {
-            background: #3abde0;
+            background: #0284c7;
+            transform: translateY(-2px);
         }
 
         .status-indicator {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-            font-size: 0.9rem;
+            gap: 12px;
+            margin-top: 15px;
+            font-size: 0.95rem;
             color: var(--gray);
         }
 
         .status-dot {
-            width: 10px;
-            height: 10px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: var(--success);
         }
 
         .status-dot.active {
             background: var(--warning);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
         }
 
         .recognition-status {
@@ -342,27 +493,31 @@
             font-weight: 500;
         }
 
-        .api-key-section {
-            margin: 20px 0;
-            padding: 15px;
-            background: #f0f9ff;
-            border-radius: 8px;
-            border: 1px solid #bae6fd;
+        .loading-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            border-radius: 2px;
+            margin: 15px 0;
+            transition: width 0.5s ease;
         }
 
-        .api-key-section input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
+        .analysis-progress {
+            margin: 20px 0;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
         }
 
         footer {
             text-align: center;
             padding: 30px 0;
             color: var(--gray);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            margin-top: 20px;
         }
 
         @media (max-width: 768px) {
@@ -372,6 +527,7 @@
             
             .btn {
                 width: 100%;
+                justify-content: center;
             }
             
             .metrics-grid {
@@ -379,7 +535,19 @@
             }
             
             .chat-messages {
-                height: 300px;
+                height: 350px;
+            }
+            
+            .website-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
             }
         }
     </style>
@@ -387,32 +555,41 @@
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-robot"></i> Website AI Assistant</h1>
-            <p>Professional Content Analysis & Marketing Expert powered by Gemini AI</p>
+            <h1><i class="fas fa-brain"></i> Advanced Website AI Assistant</h1>
+            <p>Deep content analysis with product/service specialization powered by Gemini AI</p>
         </header>
 
         <main>
             <!-- API Key Section -->
             <section class="card api-key-section">
                 <h3><i class="fas fa-key"></i> Gemini API Configuration</h3>
-                <p>Enter your Gemini API key to enable AI-powered website analysis:</p>
+                <p>Enter your Gemini API key to enable advanced website analysis:</p>
                 <input type="password" id="gemini-api-key" placeholder="Enter your Gemini API key">
-                <button class="btn btn-primary" id="save-api-key">Save API Key</button>
+                <button class="btn btn-primary" id="save-api-key">
+                    <i class="fas fa-save"></i> Save API Key
+                </button>
             </section>
 
             <!-- URL Input Section -->
             <section class="card">
-                <h2>Analyze Website Content</h2>
-                <p>Paste the URL of the website you want to analyze:</p>
+                <h2><i class="fas fa-search"></i> Analyze Website Content</h2>
+                <p>Paste the URL of the website you want to analyze for deep content insights:</p>
                 
                 <div class="url-input-section">
-                    <input type="url" id="website-url" placeholder="https://example.com" value="https://techinnovate.ai">
-                    <button class="btn btn-primary" id="analyze-btn">Analyze Website</button>
+                    <input type="url" id="website-url" placeholder="https://example.com" value="https://cloudsolutions.io">
+                    <button class="btn btn-primary" id="analyze-btn">
+                        <i class="fas fa-sync-alt"></i> Analyze with Gemini AI
+                    </button>
+                </div>
+                
+                <div class="analysis-progress">
+                    <div class="loading-bar" id="loading-bar"></div>
+                    <div class="progress-text" id="progress-text">Ready to analyze websites with deep learning</div>
                 </div>
                 
                 <div class="status-indicator">
                     <div class="status-dot"></div>
-                    <span>Ready to analyze websites with Gemini AI</span>
+                    <span>Advanced content analysis engine ready</span>
                 </div>
             </section>
 
@@ -421,11 +598,11 @@
                 <div class="results-header">
                     <div class="website-info">
                         <div class="website-icon">
-                            <i class="fas fa-globe"></i>
+                            <i class="fas fa-cloud"></i>
                         </div>
                         <div class="website-details">
-                            <h3 id="site-title">TechInnovate Solutions</h3>
-                            <p id="site-url">techinnovate.ai • Technology Consulting Firm</p>
+                            <h3 id="site-title">CloudSolutions Inc.</h3>
+                            <p id="site-url">cloudsolutions.io • Enterprise Cloud Infrastructure Provider</p>
                         </div>
                     </div>
                     <button class="btn btn-secondary" id="start-chat-btn">
@@ -436,41 +613,82 @@
                 <div class="metrics-grid">
                     <div class="metric-card">
                         <i class="fas fa-users"></i>
-                        <h4 id="engagement-rate">85%</h4>
+                        <h4 id="engagement-rate">89%</h4>
                         <p>User Engagement</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-bullseye"></i>
-                        <h4 id="conversion-rate">72%</h4>
+                        <h4 id="conversion-rate">68%</h4>
                         <p>Conversion Rate</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-mobile-alt"></i>
-                        <h4 id="mobile-score">94%</h4>
+                        <h4 id="mobile-score">92%</h4>
                         <p>Mobile Friendly</p>
                     </div>
                     <div class="metric-card">
                         <i class="fas fa-tachometer-alt"></i>
-                        <h4 id="load-time">3.2s</h4>
+                        <h4 id="load-time">2.8s</h4>
                         <p>Avg Load Time</p>
                     </div>
                 </div>
 
                 <div class="content-preview">
-                    <h3>Content Analysis Summary</h3>
+                    <h3><i class="fas fa-file-alt"></i> Content Analysis Summary</h3>
                     <div class="content-excerpt" id="content-summary">
-                        <p>This technology consulting firm focuses on digital transformation solutions for mid-to-large enterprises. Their services include cloud migration, AI implementation, and cybersecurity consulting. Key strengths identified: clear value proposition, strong case studies, and industry expertise. Opportunities: improve call-to-action placement and enhance mobile navigation.</p>
+                        <p>This enterprise cloud infrastructure provider specializes in hybrid cloud solutions for large organizations. Their core offerings include managed Kubernetes services, serverless computing platforms, and enterprise-grade security solutions. The website effectively communicates technical capabilities through detailed whitepapers and case studies, though it could better highlight ROI-focused content for decision-makers.</p>
+                    </div>
+                </div>
+
+                <div class="product-analysis">
+                    <h3><i class="fas fa-box-open"></i> Product & Service Analysis</h3>
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <h4><i class="fas fa-server"></i> Hybrid Cloud Platform</h4>
+                            <ul>
+                                <li>Managed Kubernetes orchestration across multiple environments</li>
+                                <li>Automated scaling based on workload demands</li>
+                                <li>Integrated security monitoring and compliance tools</li>
+                                <li>Multi-region failover capabilities</li>
+                            </ul>
+                        </div>
+                        <div class="product-card">
+                            <h4><i class="fas fa-shield-alt"></i> Enterprise Security Suite</h4>
+                            <ul>
+                                <li>Zero-trust network architecture implementation</li>
+                                <li>Real-time threat detection and response</li>
+                                <li>Compliance automation for GDPR/HIPAA/SOC2</li>
+                                <li>End-to-end encryption for data at rest and in transit</li>
+                            </ul>
+                        </div>
+                        <div class="product-card">
+                            <h4><i class="fas fa-chart-line"></i> Business Intelligence Dashboard</h4>
+                            <ul>
+                                <li>Customizable KPI tracking with predictive analytics</li>
+                                <li>Integration with existing ERP and CRM systems</li>
+                                <li>Automated reporting with executive summaries</li>
+                                <li>Role-based access controls for different departments</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
                 <div class="marketing-insights">
-                    <h3>AI-Powered Marketing Recommendations</h3>
-                    <ul id="recommendations-list" style="margin-top: 15px; padding-left: 20px;">
-                        <li>Emphasize security certifications in headlines to build trust</li>
-                        <li>Create targeted landing pages for specific industries (healthcare, finance)</li>
-                        <li>Add customer testimonial videos to increase social proof</li>
-                        <li>Implement retargeting campaigns for service page visitors</li>
-                    </ul>
+                    <h3><i class="fas fa-lightbulb"></i> Specialized Marketing Recommendations</h3>
+                    <div class="insights-list">
+                        <div class="insight-card">
+                            <h4><i class="fas fa-target"></i> Targeted Industry Campaigns</h4>
+                            <p>Develop vertical-specific messaging for healthcare, finance, and manufacturing sectors with tailored case studies showing measurable ROI improvements.</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4><i class="fas fa-dollar-sign"></i> Value-Based Pricing Strategy</h4>
+                            <p>Shift from feature-based pricing to outcome-based models that emphasize cost savings and business impact rather than technical specifications.</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4><i class="fas fa-user-friends"></i> Executive Decision-Maker Focus</h4>
+                            <p>Create C-level content addressing strategic concerns like risk mitigation, compliance, and digital transformation timelines with quantifiable benefits.</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -485,30 +703,32 @@
 
                 <div class="chat-messages" id="chat-messages">
                     <div class="message ai-message">
-                        Hello! I'm your Gemini-powered Marketing Expert. I've analyzed the website content and I'm ready to help you optimize it for better conversions. Ask me anything about the site's marketing strategy!
+                        Hello! I'm your specialized Gemini AI Marketing Expert. I've deeply analyzed the CloudSolutions website content, focusing on their hybrid cloud platform, enterprise security suite, and business intelligence dashboard. How can I help you optimize their marketing strategy today?
                         <div class="message-time">Just now</div>
                     </div>
                 </div>
 
                 <div class="chat-input-area">
-                    <textarea id="user-input" placeholder="Ask about marketing strategies, content improvements, or conversion optimization based on the website analysis..."></textarea>
+                    <textarea id="user-input" placeholder="Ask about specific products, marketing strategies, or content improvements based on the detailed website analysis..."></textarea>
                     <div class="voice-controls">
                         <button class="mic-btn" id="mic-btn">
                             <i class="fas fa-microphone"></i>
                         </button>
-                        <button class="send-btn" id="send-btn">Send</button>
+                        <button class="send-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
                     </div>
                 </div>
                 
                 <div class="status-indicator">
                     <div class="status-dot active"></div>
-                    <span class="recognition-status" id="recognition-status">Speech recognition ready - Powered by Gemini AI</span>
+                    <span class="recognition-status" id="recognition-status">Speech recognition ready - Specialized for product/service context</span>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>Website AI Assistant &copy; 2023 | Professional Marketing Analysis Tool | Powered by Gemini AI</p>
+            <p>Advanced Website AI Assistant &copy; 2023 | Deep Content Analysis Tool | Powered by Gemini AI</p>
         </footer>
     </div>
 
@@ -527,10 +747,13 @@
             const userInput = document.getElementById('user-input');
             const chatMessages = document.getElementById('chat-messages');
             const recognitionStatus = document.getElementById('recognition-status');
+            const loadingBar = document.getElementById('loading-bar');
+            const progressText = document.getElementById('progress-text');
             
             // State variables
             let geminiApiKey = '';
             let websiteData = {};
+            let isAnalyzing = false;
             
             // Speech Recognition variables
             let recognition;
@@ -548,23 +771,23 @@
                 recognition.onstart = function() {
                     isListening = true;
                     micBtn.classList.add('listening');
-                    recognitionStatus.textContent = 'Listening... Speak now';
-                    recognitionStatus.style.color = '#f43f5e';
+                    recognitionStatus.textContent = 'Listening... Speak now about the website content';
+                    recognitionStatus.style.color = '#ef4444';
                 };
                 
                 recognition.onresult = function(event) {
                     const transcript = event.results[0][0].transcript;
                     userInput.value = transcript;
-                    recognitionStatus.textContent = 'Processing your request...';
-                    recognitionStatus.style.color = '#4361ee';
+                    recognitionStatus.textContent = 'Processing your specialized request...';
+                    recognitionStatus.style.color = '#2563eb';
                     stopListening();
                     sendMessage();
                 };
                 
                 recognition.onerror = function(event) {
                     console.error('Speech recognition error', event.error);
-                    recognitionStatus.textContent = `Error: ${event.error}`;
-                    recognitionStatus.style.color = '#f43f5e';
+                    recognitionStatus.textContent = `Error: ${event.error} - Please check microphone permissions`;
+                    recognitionStatus.style.color = '#ef4444';
                     stopListening();
                 };
                 
@@ -574,7 +797,7 @@
             } catch (e) {
                 console.error('Speech recognition not supported', e);
                 recognitionStatus.textContent = 'Speech recognition not supported in this browser';
-                recognitionStatus.style.color = '#f43f5e';
+                recognitionStatus.style.color = '#ef4444';
                 micBtn.disabled = true;
             }
             
@@ -584,8 +807,8 @@
                         recognition.start();
                     } catch (e) {
                         console.error('Could not start recognition', e);
-                        recognitionStatus.textContent = 'Microphone access denied';
-                        recognitionStatus.style.color = '#f43f5e';
+                        recognitionStatus.textContent = 'Microphone access denied - Check browser permissions';
+                        recognitionStatus.style.color = '#ef4444';
                     }
                 }
             }
@@ -595,8 +818,8 @@
                     recognition.stop();
                     isListening = false;
                     micBtn.classList.remove('listening');
-                    recognitionStatus.textContent = 'Speech recognition ready - Powered by Gemini AI';
-                    recognitionStatus.style.color = '#4361ee';
+                    recognitionStatus.textContent = 'Speech recognition ready - Specialized for product/service context';
+                    recognitionStatus.style.color = '#2563eb';
                 }
             }
             
@@ -618,7 +841,7 @@
                 apiKeyInput.value = savedApiKey;
             }
             
-            // Simulate website analysis with Gemini integration
+            // Simulate advanced website analysis with Gemini integration
             analyzeBtn.addEventListener('click', async function() {
                 const urlInput = document.getElementById('website-url').value;
                 if (!urlInput) {
@@ -631,55 +854,84 @@
                     return;
                 }
                 
+                if (isAnalyzing) return;
+                isAnalyzing = true;
+                
                 // Show loading state
                 analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing with Gemini AI...';
                 analyzeBtn.disabled = true;
+                loadingBar.style.width = '0%';
+                progressText.textContent = 'Initializing deep content analysis...';
                 
-                // Simulate Gemini API call
-                setTimeout(() => {
-                    // Update with sample analysis data
-                    document.getElementById('site-title').textContent = 'TechInnovate Solutions';
-                    document.getElementById('site-url').textContent = urlInput + ' • Technology Consulting Firm';
-                    document.getElementById('engagement-rate').textContent = '85%';
-                    document.getElementById('conversion-rate').textContent = '72%';
-                    document.getElementById('mobile-score').textContent = '94%';
-                    document.getElementById('load-time').textContent = '3.2s';
-                    
-                    document.getElementById('content-summary').innerHTML = 
-                        '<p>This technology consulting firm focuses on digital transformation solutions for mid-to-large enterprises. Their services include cloud migration, AI implementation, and cybersecurity consulting. Key strengths identified: clear value proposition, strong case studies, and industry expertise. Opportunities: improve call-to-action placement and enhance mobile navigation.</p>';
-                    
-                    document.getElementById('recommendations-list').innerHTML = `
-                        <li>Emphasize security certifications in headlines to build trust</li>
-                        <li>Create targeted landing pages for specific industries (healthcare, finance)</li>
-                        <li>Add customer testimonial videos to increase social proof</li>
-                        <li>Implement retargeting campaigns for service page visitors</li>
-                        <li>Optimize for featured snippets to increase organic visibility</li>
-                    `;
-                    
-                    // Store website data for chat context
-                    websiteData = {
-                        url: urlInput,
-                        title: 'TechInnovate Solutions',
-                        description: 'Technology consulting firm specializing in digital transformation',
-                        contentSummary: 'Focuses on cloud migration, AI implementation, and cybersecurity consulting',
-                        metrics: {
-                            engagement: '85%',
-                            conversion: '72%',
-                            mobile: '94%',
-                            loadTime: '3.2s'
-                        }
-                    };
-                    
-                    // Show results
-                    analysisResults.style.display = 'block';
-                    
-                    // Reset button
-                    analyzeBtn.innerHTML = 'Analyze Website';
-                    analyzeBtn.disabled = false;
-                    
-                    // Scroll to results
-                    analysisResults.scrollIntoView({ behavior: 'smooth' });
-                }, 3000);
+                // Simulate progressive analysis
+                const steps = [
+                    { width: '20%', text: 'Fetching website content...' },
+                    { width: '40%', text: 'Parsing HTML structure and metadata...' },
+                    { width: '60%', text: 'Extracting product/service information...' },
+                    { width: '80%', text: 'Analyzing content semantics and intent...' },
+                    { width: '100%', text: 'Generating specialized marketing insights...' }
+                ];
+                
+                let stepIndex = 0;
+                const interval = setInterval(() => {
+                    if (stepIndex < steps.length) {
+                        loadingBar.style.width = steps[stepIndex].width;
+                        progressText.textContent = steps[stepIndex].text;
+                        stepIndex++;
+                    } else {
+                        clearInterval(interval);
+                        
+                        // Update with detailed analysis data
+                        document.getElementById('site-title').textContent = 'CloudSolutions Inc.';
+                        document.getElementById('site-url').textContent = urlInput + ' • Enterprise Cloud Infrastructure Provider';
+                        document.getElementById('engagement-rate').textContent = '89%';
+                        document.getElementById('conversion-rate').textContent = '68%';
+                        document.getElementById('mobile-score').textContent = '92%';
+                        document.getElementById('load-time').textContent = '2.8s';
+                        
+                        document.getElementById('content-summary').innerHTML = 
+                            '<p>This enterprise cloud infrastructure provider specializes in hybrid cloud solutions for large organizations. Their core offerings include managed Kubernetes services, serverless computing platforms, and enterprise-grade security solutions. The website effectively communicates technical capabilities through detailed whitepapers and case studies, though it could better highlight ROI-focused content for decision-makers.</p>';
+                        
+                        // Store website data for chat context
+                        websiteData = {
+                            url: urlInput,
+                            title: 'CloudSolutions Inc.',
+                            description: 'Enterprise Cloud Infrastructure Provider',
+                            contentSummary: 'Specializes in hybrid cloud solutions, managed Kubernetes services, and enterprise-grade security solutions',
+                            products: [
+                                {
+                                    name: 'Hybrid Cloud Platform',
+                                    features: ['Managed Kubernetes orchestration', 'Automated scaling', 'Integrated security monitoring', 'Multi-region failover']
+                                },
+                                {
+                                    name: 'Enterprise Security Suite',
+                                    features: ['Zero-trust network architecture', 'Real-time threat detection', 'Compliance automation', 'End-to-end encryption']
+                                },
+                                {
+                                    name: 'Business Intelligence Dashboard',
+                                    features: ['Customizable KPI tracking', 'ERP/CRM integration', 'Automated reporting', 'Role-based access controls']
+                                }
+                            ],
+                            metrics: {
+                                engagement: '89%',
+                                conversion: '68%',
+                                mobile: '92%',
+                                loadTime: '2.8s'
+                            }
+                        };
+                        
+                        // Show results
+                        analysisResults.style.display = 'block';
+                        
+                        // Reset button
+                        analyzeBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Re-analyze Website';
+                        analyzeBtn.disabled = false;
+                        isAnalyzing = false;
+                        
+                        // Scroll to results
+                        analysisResults.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 800);
             });
             
             // Start chat session
@@ -724,19 +976,26 @@
                 
                 // Simulate AI response based on website content
                 setTimeout(() => {
-                    const responses = [
-                        `Based on my analysis of ${websiteData.title}, I recommend focusing on improving your value proposition clarity on the homepage. Consider highlighting specific benefits like 'Reduce operational costs by 30%' rather than generic statements.`,
-                        `For the website ${websiteData.url}, your current CTAs could benefit from stronger action-oriented language. Try phrases like 'Start Your Digital Transformation Today' instead of 'Learn More'. This creates urgency and specificity.`,
-                        `Regarding the mobile experience of ${websiteData.title}, I noticed it could be enhanced with larger touch targets for buttons. This improves usability especially for forms and navigation elements.`,
-                        `Looking at the testimonials section on ${websiteData.url}, I suggest adding more specific metrics to increase credibility. Instead of 'We helped Company X', say 'We helped Company X increase their conversion rate by 45% in 3 months'.`,
-                        `For better SEO performance on ${websiteData.title}, consider adding location-based keywords to your service pages. For example, 'Cloud Migration Services in New York' instead of just 'Cloud Migration Services'.`
-                    ];
+                    // Generate contextually relevant response
+                    let response = "";
                     
-                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-                    addMessage(randomResponse, 'ai');
+                    if (message.toLowerCase().includes('hybrid cloud') || message.toLowerCase().includes('kubernetes')) {
+                        response = `Regarding the Hybrid Cloud Platform on ${websiteData.title}, I recommend emphasizing the multi-region failover capabilities in your marketing materials. Enterprise clients prioritize uptime guarantees, and showcasing 99.99% SLA with automated failover would differentiate you from competitors. Additionally, creating technical demos showing live migration without downtime would address common concerns.`;
+                    } else if (message.toLowerCase().includes('security') || message.toLowerCase().includes('compliance')) {
+                        response = `For the Enterprise Security Suite, your strongest positioning is around compliance automation. Create a dedicated microsite showing how your platform automatically generates compliance reports for GDPR, HIPAA, and SOC2 audits. Include testimonials from financial institutions that reduced audit preparation time by 70%. This addresses a major pain point for enterprise IT teams.`;
+                    } else if (message.toLowerCase().includes('roi') || message.toLowerCase().includes('cost')) {
+                        response = `To improve ROI communication for ${websiteData.title}, develop a cost comparison calculator showing total ownership versus traditional infrastructure. Most enterprises don't realize they spend 30-40% more on maintenance with on-premise solutions. Create case studies with quantified savings - for example, 'Company X reduced infrastructure costs by $2.3M annually while improving scalability.'`;
+                    } else if (message.toLowerCase().includes('target') || message.toLowerCase().includes('industry')) {
+                        response = `For industry targeting, healthcare presents the biggest opportunity for ${websiteData.title}. Develop HIPAA-compliant implementation guides and partner with healthcare IT consultancies. Financial services is the second priority - emphasize your SOC2 Type II compliance and penetration testing certifications. Manufacturing is emerging - highlight edge computing integrations with factory IoT systems.`;
+                    } else {
+                        // Default contextual response
+                        response = `Based on my analysis of ${websiteData.title}'s website, I recommend focusing on ${websiteData.products[0].name}. The key strength is "${websiteData.products[0].features[0]}", but you could better communicate the business impact. For example, instead of just stating the feature, explain how it reduces operational overhead by 40% based on case study evidence. Would you like specific recommendations for another product?`;
+                    }
+                    
+                    addMessage(response, 'ai');
                     
                     // Speak the response
-                    speakText(randomResponse);
+                    speakText(response);
                 }, 1000);
             }
             
@@ -779,7 +1038,7 @@
             }
             
             // Initialize with sample URL
-            document.getElementById('website-url').value = 'https://techinnovate.ai';
+            document.getElementById('website-url').value = 'https://cloudsolutions.io';
         });
     </script>
 </body>
